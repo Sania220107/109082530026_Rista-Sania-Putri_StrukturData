@@ -1,4 +1,3 @@
-// Alternatif 2 : head bergerak, tail bergerak
 #include "queue.h"
 
 void createQueue(Queue &Q) {

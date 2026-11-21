@@ -1,4 +1,3 @@
-// Alternatif 1 : head diam, tail bergerak
 #include "queue.h"
 
 void createQueue(Queue &Q) {
@@ -34,12 +33,11 @@ infotype dequeue(Queue &Q) {
         return -1;
     }
     infotype x = Q.info[Q.head];
-    // geser semua elemen ke kiri, head tetap di indeks 0
     for (int i = Q.head; i < Q.tail; i++) {
         Q.info[i] = Q.info[i + 1];
     }
     Q.tail--;
-    if (Q.tail < 0) { // queue menjadi kosong
+    if (Q.tail < 0) { 
         Q.head = -1;
         Q.tail = -1;
     }

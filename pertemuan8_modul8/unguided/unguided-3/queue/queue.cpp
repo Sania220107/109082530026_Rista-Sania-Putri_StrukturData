@@ -1,4 +1,3 @@
-// Alternatif 3 : head dan tail berputar (circular queue)
 #include "queue.h"
 
 void createQueue(Queue &Q) {
