@@ -2,25 +2,30 @@
 <p align="center">Rista Sania Putri</p>
 
 ## Dasar Teori
-isi dengan penjelasan dasar teori disertai referensi jurnal (gunakan kurung siku [] untuk pernyataan yang mengambil refernsi dari jurnal).
-contoh :
-Linked list atau yang disebut juga senarai berantai adalah Salah satu bentuk struktur data yang berisi kumpulan data yang tersusun secara sekuensial, saling bersambungan, dinamis, dan terbatas[1]. Linked list terdiri dari sejumlah node atau simpul yang dihubungkan secara linier dengan bantuan pointer.
+Linked list adalah kumpulan elemen bertipe sama yang saling terhubung melalui pointer, dan elemennya dapat disimpan di lokasi memori yang tidak berurutan [1]. Ukurannya dapat bertambah atau berkurang secara dinamis, serta penyisipan dan penghapusan di tengah list lebih efisien karena tidak perlu menggeser elemen [1]. Kekurangannya, akses ke elemen tertentu harus menelusuri list dari awal sehingga kompleksitasnya O(n), dan setiap node membutuhkan memori tambahan untuk pointer [1]. Struktur data ini dapat dipakai untuk menambah, mencari, dan menghapus data [2], misalnya pada pengolahan data mahasiswa [2][3].
 
-### A. ...<br/>
-...
-#### 1. ...
-#### 2. ...
-#### 3. ...
+### A. Multi Linked List<br/>
+Multi linked list adalah sekumpulan list yang berbeda tetapi saling berhubungan, di mana setiap elemen dapat membentuk list sendiri. Biasanya ada list induk (parent) dan list anak (child).
+#### 1. Insert
+Penambahan elemen anak harus diawali dengan mencari elemen induknya, lalu elemen anak disisipkan di awal, tengah, atau akhir list anak. Insert elemen induk sama dengan insert pada singly, doubly, dan circular linked list.
+#### 2. Delete
+Penghapusan elemen anak juga harus mengetahui induknya terlebih dahulu. Pada penghapusan elemen induk, seluruh anaknya ikut dihapus agar tidak ada memori yang tertinggal.
+#### 3. Pencarian dan Update
+Pencarian dilakukan dengan menelusuri list induk, lalu list anak dari tiap induk sampai data ditemukan.
 
-### B. ...<br/>
-...
-#### 1. ...
-#### 2. ...
-#### 3. ...
+### B. Circular Linked List<br/>
+Circular linked list adalah salah satu jenis linked list, selain singly dan doubly linked list [1]. Pada jenis ini, pointer next elemen terakhir menunjuk kembali ke elemen pertama sehingga list membentuk lingkaran.
+
+#### 1. Insert
+Insert dapat dilakukan di awal, setelah elemen tertentu, atau di akhir list, dengan menjaga agar elemen terakhir tetap menunjuk ke elemen pertama.
+#### 2. Delete
+Delete dapat dilakukan pada elemen pertama, setelah elemen tertentu, atau elemen terakhir. Pada list satu elemen, first menjadi Nil.
+#### 3. Traversal
+Karena tidak ada pointer Nil di ujung list, penelusuran memakai do-while dan berhenti ketika kembali ke elemen pertama.
 
 ## Guided 
 
-### 1. ...
+### 1. Multi Linked List Menu Restoran
 
 #### mll.h
 ```C++
@@ -887,12 +892,12 @@ int main()
     return 0;
 }
 ```
-penjelasan singkat guided 1
+Program ini membuat multi linked list untuk menu restoran. List induk menyimpan kategori makanan (Makanan Berat, Minuman, Dessert), dan setiap kategori punya list anak berisi menu beserta harganya. Program menguji insert, pencarian dan update berdasarkan ID, serta delete. Saat parent dihapus, semua child-nya ikut dihapus agar tidak ada memori yang tertinggal.
 
 
 ## Unguided 
 
-### 1. (isi dengan soal unguided 1)
+### 1. Multi Linked List (Multilist)
 
 #### multilist.h
 ```C++
@@ -1405,10 +1410,12 @@ int main() {
 ##### Output 1
 ![Screenshot Output Unguided 1_1](https://github.com/Sania220107/109082530026_Rista-Sania-Putri_StrukturData/blob/main/pertemuan13_modul13/Output%201_1.png?raw=true)
 
+<br>![Screenshot Output Unguided 1_2](https://github.com/Sania220107/109082530026_Rista-Sania-Putri_StrukturData/blob/main/pertemuan13_modul13/Output%201_2.png?raw=true)
 
-penjelasan unguided 1 
 
-### 2. (isi dengan soal unguided 2)
+Program ini mengimplementasikan ADT multilist dengan induk dan anak berupa doubly linked list. Di `main.cpp` dilakukan insert induk dan anak, pencarian (`findElm`, `findBefore`), penghitungan elemen, serta delete anak dan induk. Pada `dealokasi` induk, semua anaknya dihapus lebih dulu. Output akhir menunjukkan list kosong setelah `delAll`.
+
+### 2. Circular Linked List Data Mahasiswa
 
 #### circularlist.h
 ```C++
@@ -1646,16 +1653,16 @@ int main()
 ### Output Unguided 2 :
 
 ##### Output 1
-![Screenshot Output Unguided 2_1](https://github.com/(username github kalian)/(nama repository github kalian)/blob/main/(path folder menyimpan screenshot output)/(nama file screenshot output).png)
+![Screenshot Output Unguided 2_1](https://github.com/Sania220107/109082530026_Rista-Sania-Putri_StrukturData/blob/main/pertemuan13_modul13/Output%202_1.png?raw=true)
+<br>![Screenshot Output Unguided 2_2](https://github.com/Sania220107/109082530026_Rista-Sania-Putri_StrukturData/blob/main/pertemuan13_modul13/Output%202_2.png?raw=true)
 
-
-penjelasan unguided 2
+Program ini mengimplementasikan circular linked list untuk data mahasiswa, di mana elemen terakhir menunjuk kembali ke elemen pertama. Karena itu penelusuran memakai `do-while` dan berhenti saat kembali ke `first`. Pencarian dilakukan berdasarkan NIM. Output menampilkan delapan mahasiswa berurutan dari NIM 01 (Ali) sampai 08 (Hilmi).
 
 
 ## Kesimpulan
-...
+Multi linked list cocok untuk data yang memiliki hubungan induk-anak. Operasi pada anak harus melalui induknya, dan penghapusan induk harus ikut menghapus semua anaknya. Circular linked list menghubungkan elemen terakhir ke elemen pertama, sehingga penelusurannya memakai `do-while` agar tidak berulang tanpa henti. Kedua struktur ini diimplementasikan dengan pointer dan alokasi memori dinamis.
 
 ## Referensi
-[1] Triase. (2020). Diktat Edisi Revisi : STRUKTUR DATA. Medan: UNIVERSTAS ISLAM NEGERI SUMATERA UTARA MEDAN. 
-<br>[2] Indahyati, Uce., Rahmawati Yunianita. (2020). "BUKU AJAR ALGORITMA DAN PEMROGRAMAN DALAM BAHASA C++". Sidoarjo: Umsida Press. Diakses pada 10 Maret 2024 melalui https://doi.org/10.21070/2020/978-623-6833-67-4.
-<br>...
+[1] Setiyawan, R. D., Hermawan, D., Abdillah, A. F., Mujayanah, A., & Vindua, R. (2024). Penggunaan Struktur Data Stack dalam Pemrograman C++ dengan Pendekatan Array dan Linked List. JUTECH: Journal Education and Technology, 5(2), 484–498. https://doi.org/10.31932/jutech.v5i2.4263
+<br>[2] Fitra, M. R. A., Effendi, A. A. S., & Ramadhani, F. (2025). Implementasi Python dalam Pengolahan Data Pribadi Mahasiswa Ilmu Komputer Angkatan 23 pada Universitas Negeri Medan Menggunakan Struktur Data Linked List. JATI (Jurnal Mahasiswa Teknik Informatika), 9(1), 51–58. https://doi.org/10.36040/jati.v9i1.12164
+<br>[3] Mbejo, M. T., Nopa, L. A., Putri, J. S., & Risky, M. (2025). Analisis Struktur Data Linked List dalam Pengolahan Data Mahasiswa. Jurnal Sains Informatika Terapan (JSIT), 4(2), 441–444. https://doi.org/10.62357/jsit.v4i2.591
