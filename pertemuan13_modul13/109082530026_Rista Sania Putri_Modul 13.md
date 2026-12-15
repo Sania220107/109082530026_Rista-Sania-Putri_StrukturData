@@ -1,5 +1,5 @@
 # <h1 align="center">Laporan Praktikum Modul 13 - Multi Linked List</h1>
-<p align="center">Rista Sania Putri</p>
+<p align="center">Rista Sania Putri - 109082530026</p>
 
 ## Dasar Teori
 Linked list adalah kumpulan elemen bertipe sama yang saling terhubung melalui pointer, dan elemennya dapat disimpan di lokasi memori yang tidak berurutan [1]. Ukurannya dapat bertambah atau berkurang secara dinamis, serta penyisipan dan penghapusan di tengah list lebih efisien karena tidak perlu menggeser elemen [1]. Kekurangannya, akses ke elemen tertentu harus menelusuri list dari awal sehingga kompleksitasnya O(n), dan setiap node membutuhkan memori tambahan untuk pointer [1]. Struktur data ini dapat dipakai untuk menambah, mencari, dan menghapus data [2], misalnya pada pengolahan data mahasiswa [2][3].
